@@ -1,0 +1,4 @@
+/target
+.env
+.aoc_input
+.vscode
