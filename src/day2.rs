@@ -13,14 +13,14 @@ fn index_from_waypoint(char: char) -> u64 {
     }
 }
 
-fn steps_until_next_waypoint(current: &u64, next: u64) -> u64 {
+fn steps_until_next_waypoint(current: u64, next: u64) -> u64 {
 
-    if *current == next {
+    if current == next {
         return 6;
-    } else if *current > next {
-        return 6 - *current + next;
+    } else if current > next {
+        return 6 - current + next;
     }
-    return next - *current;
+    return next - current;
 }
 
 pub fn solve(raw_input: String) -> (u64, u64) {
@@ -32,7 +32,7 @@ pub fn solve(raw_input: String) -> (u64, u64) {
     let mut part1 = 0;
     let mut current_waypoint = 0;
     for next_waypoint in &input {
-        part1 += steps_until_next_waypoint(&current_waypoint, *next_waypoint);
+        part1 += steps_until_next_waypoint(current_waypoint, *next_waypoint);
         current_waypoint = *next_waypoint;
     }
 
